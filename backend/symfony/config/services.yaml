@@ -1,0 +1,18 @@
+services:
+    # Default configuration for services
+    _defaults:
+        autowire: true      # injecte automatiquement les dépendances
+        autoconfigure: true # enregistre automatiquement comme commandes, event subscribers, etc.
+
+    # Services spécifiques
+    App\Service\ExcelImporter: ~
+
+    # Toutes les classes de src/, sauf certains dossiers
+    App\:
+        resource: '../src/'
+        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+    # Les controllers : tag obligatoire pour l'injection dans le controller
+    App\Controller\:
+        resource: '../src/Controller'
+        tags: ['controller.service_arguments']

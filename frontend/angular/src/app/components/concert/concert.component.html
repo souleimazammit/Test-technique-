@@ -1,0 +1,34 @@
+<div class="concert-form">
+    <h2>Créer un concert</h2>
+  
+    <div class="form-group">
+      <label>Date du concert :</label>
+      <input type="date" [(ngModel)]="concert.dateConcert">
+    </div>
+  
+    <div class="form-group">
+      <label>Salle :</label>
+      <select [(ngModel)]="concert.salleId">
+        <option [ngValue]="null">Sélectionner une salle</option>
+        <option *ngFor="let salle of salles" [ngValue]="salle.id">
+          {{ salle.nom }} - {{ salle.ville }}
+        </option>
+      </select>
+      <div *ngIf="loadingSalles">Chargement des salles...</div>
+    </div>
+  
+    <div class="form-group">
+      <label>Groupe :</label>
+      <select [(ngModel)]="concert.groupeId">
+        <option [ngValue]="null">Sélectionner un groupe</option>
+        <option *ngFor="let groupe of groupes" [ngValue]="groupe.id">
+          {{ groupe.nom }} - {{ groupe.origine }}
+        </option>
+      </select>
+      <div *ngIf="loadingGroupes">Chargement des groupes...</div>
+    </div>
+  
+    <button (click)="saveConcert()">Enregistrer</button>
+  
+  </div>
+  

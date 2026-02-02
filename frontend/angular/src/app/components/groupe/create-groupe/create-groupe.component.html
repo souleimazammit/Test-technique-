@@ -1,0 +1,68 @@
+<div class="page">
+    <div class="card">
+  
+      <h2>Créer un groupe</h2>
+  
+      <form [formGroup]="groupeForm" (ngSubmit)="submit()">
+  
+        <div class="form-group">
+          <label>Nom du groupe *</label>
+          <input type="text" formControlName="nom" />
+        </div>
+  
+        <div class="form-group">
+          <label>Origine</label>
+          <input type="text" formControlName="origine" />
+        </div>
+  
+        <div class="form-group">
+          <label>Ville</label>
+          <input type="text" formControlName="ville" />
+        </div>
+  
+        <div class="form-group">
+          <label>Année de début *</label>
+          <input type="number" formControlName="anneeDebut" />
+        </div>
+  
+        <div class="form-group">
+          <label>Année de séparation</label>
+          <input type="number" formControlName="anneeSeparation" />
+        </div>
+  
+        <div class="form-group">
+          <label>Fondateurs</label>
+          <input type="text" formControlName="fondateurs" />
+        </div>
+  
+        <div class="form-group">
+          <label>Nombre de membres *</label>
+          <input type="number" formControlName="nombreMembres" />
+        </div>
+  
+        <div class="form-group">
+          <label>Courant musical</label>
+          <input type="text" formControlName="courantMusical" />
+        </div>
+  
+        <button class="btn-primary" 
+        [disabled]="loading" 
+        (click)="saveGroup()">
+  {{ loading ? 'Enregistrement...' : 'Enregistrer' }}
+</button>
+
+  
+        <p
+          *ngIf="message"
+          class="message"
+          [class.success]="isSuccess"
+          [class.error]="!isSuccess"
+        >
+          {{ message }}
+        </p>
+  
+      </form>
+  
+    </div>
+  </div>
+  

@@ -1,0 +1,35 @@
+<div class="page">
+  <div class="card">
+
+    <h2>Importer un fichier Excel</h2>
+
+    <div class="form-group">
+      <label>Fichier Excel</label>
+
+      <input
+        #fileInput
+        type="file"
+        accept=".xls,.xlsx"
+        (change)="onFileChange($event)"
+      />
+    </div>
+
+    <button
+      class="btn-primary"
+      (click)="upload(fileInput)"
+      [disabled]="!selectedFile || loading"
+    >
+      Enregistrer
+    </button>
+
+    <p
+      *ngIf="message"
+      class="message"
+      [class.success]="isSuccess"
+      [class.error]="!isSuccess"
+    >
+      {{ message }}
+    </p>
+
+  </div>
+</div>

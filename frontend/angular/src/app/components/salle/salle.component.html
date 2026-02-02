@@ -1,0 +1,21 @@
+<div class="salles-container">
+  <h2 class="title">Gestion des Salles</h2>
+
+  <div class="form">
+    <input type="text" placeholder="Nom de la salle" [(ngModel)]="salle.nom">
+    <input type="text" placeholder="Ville" [(ngModel)]="salle.ville">
+    <input type="number" placeholder="Capacité" [(ngModel)]="salle.capacite" min="0">
+    <button class="add-btn" (click)="addSalle()">Ajouter</button>
+  </div>
+
+  <ul class="liste">
+    <li *ngFor="let s of salles" class="salle-card">
+      <div class="info">
+        <span class="nom">{{ s.nom }}</span>
+        <span class="ville">{{ s.ville }}</span>
+        <span class="capacite">{{ s.capacite }}</span>
+      </div>
+      <button class="delete-btn" (click)="deleteSalle(s.id)">Supprimer</button>
+    </li>
+  </ul>
+</div>
